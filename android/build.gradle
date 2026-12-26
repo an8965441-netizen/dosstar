@@ -1,0 +1,13 @@
+plugins {
+    id "com.android.application" version "8.7.3" apply false
+}
+
+tasks.register("copyWebApp", Copy) {
+    from(rootProject.projectDir.parentFile) {
+        include "index.html", "manifest (1).webmanifest", "sw.js", "icon-192.png", "icon-512.png"
+        rename { fileName ->
+            fileName == "manifest (1).webmanifest" ? "manifest.webmanifest" : fileName
+        }
+    }
+    into "app/src/main/assets"
+}
